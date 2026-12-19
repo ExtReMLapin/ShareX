@@ -28,6 +28,7 @@ using SkiaSharp;
 using System;
 using System.Drawing;
 using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using Vortice.Direct3D;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
@@ -271,7 +272,7 @@ namespace ShareX.ScreenCaptureLib
 
             try
             {
-                for (int y = 0; y < height; y++)
+                Parallel.For(0, height, y =>
                 {
                     byte* sourceRow = (byte*)mapped.DataPointer + y * mapped.RowPitch;
                     byte* destinationRow = (byte*)bitmap.GetPixels() + y * bitmap.RowBytes;
@@ -308,7 +309,7 @@ namespace ShareX.ScreenCaptureLib
                         // Windows tone-mapped result even if the legacy capture happened to clip to white.
                         destinationPixel[3] = extendedRange ? (byte)255 : (byte)0;
                     }
-                }
+                });
 
                 converted = true;
             }
@@ -342,7 +343,7 @@ namespace ShareX.ScreenCaptureLib
             {
                 float relativePeak = Math.Clamp(peakNits / (SceneReferredSdrWhiteNits * sdrWhiteScale), 1.25f, 125f);
 
-                for (int y = 0; y < height; y++)
+                Parallel.For(0, height, y =>
                 {
                     byte* sourceRow = (byte*)mapped.DataPointer + y * mapped.RowPitch;
                     byte* destinationRow = (byte*)bitmap.GetPixels() + y * bitmap.RowBytes;
@@ -377,7 +378,7 @@ namespace ShareX.ScreenCaptureLib
                         destinationPixel[2] = LinearToSrgbByte(red);
                         destinationPixel[3] = 255;
                     }
-                }
+                });
 
                 converted = true;
             }
@@ -554,7 +555,7 @@ namespace ShareX.ScreenCaptureLib
             using SkiaPixelBuffer destinationData = new(destination, true);
             using SkiaPixelBuffer toneMappedData = new(toneMappedBitmap, true, PixelAccess.ReadOnly);
             using SkiaPixelBuffer referenceData = new(sdrReferenceBitmap, true, PixelAccess.ReadOnly);
-            for (int y = 0; y < sourceRectangle.Height; y++)
+            Parallel.For(0, sourceRectangle.Height, y =>
             {
                 byte* destinationRow = (byte*)destinationData.Pointer + ((y + destinationRectangle.Y) * destination.Width + destinationRectangle.X) * 4;
                 byte* toneMappedRow = (byte*)toneMappedData.Pointer + ((y + sourceRectangle.Y) * toneMappedBitmap.Width + sourceRectangle.X) * 4;
@@ -588,7 +589,7 @@ namespace ShareX.ScreenCaptureLib
                         destinationPixel[3] = 255;
                     }
                 }
-            }
+            });
         }
 
         private sealed class CapturedOutput : IDisposable
