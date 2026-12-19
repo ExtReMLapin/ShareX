@@ -2645,6 +2645,9 @@ Czy chcesz przerwać aktywne nagrywanie ekranu?</value>
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>Ogólne</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>Automatycznie</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Korektor kolorów zrzutów HDR</value>
   </data>

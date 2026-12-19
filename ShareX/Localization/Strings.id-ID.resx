@@ -2645,6 +2645,9 @@ Apakah Anda ingin membatalkan perekaman layar aktif?</value>
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>Umum</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>Otomatis</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Korektor warna tangkapan layar HDR</value>
   </data>

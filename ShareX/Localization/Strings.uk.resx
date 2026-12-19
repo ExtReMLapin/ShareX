@@ -2645,6 +2645,9 @@
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>Загальні</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>Автоматично</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Коректор кольору знімків HDR</value>
   </data>

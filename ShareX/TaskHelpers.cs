@@ -2587,7 +2587,7 @@ namespace ShareX
                 CaptureShadow = taskSettings.CaptureSettings.CaptureShadow,
                 ShadowOffset = taskSettings.CaptureSettings.CaptureShadowOffset,
                 AutoHideTaskbar = taskSettings.CaptureSettings.CaptureAutoHideTaskbar,
-                HDRScreenshotColorCorrection = taskSettings.CaptureSettings.HDRScreenshotColorCorrection
+                HDRColorCorrection = taskSettings.CaptureSettings.HDRColorCorrection
             };
 
             return screenshot;

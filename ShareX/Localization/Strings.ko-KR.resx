@@ -2645,6 +2645,9 @@ Do you want to abort the active 화면 녹화?</value>
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>일반</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR 스크린샷 색상 보정</value>
   </data>

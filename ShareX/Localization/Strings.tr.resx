@@ -2645,6 +2645,9 @@ Aktif ekran kaydını sonlandırmak istiyor musunuz?</value>
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>Genel</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR ekran görüntüsü renk düzeltici</value>
   </data>

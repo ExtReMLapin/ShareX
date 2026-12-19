@@ -53,6 +53,40 @@ namespace ShareX.ScreenCaptureLib
             Format.B8G8R8A8_UNorm
         };
 
+        /// <summary>True when at least one desktop output is currently in HDR (the same test the capture itself uses).</summary>
+        public static bool IsHdrActive()
+        {
+            try
+            {
+                using IDXGIFactory1 factory = Vortice.DXGI.DXGI.CreateDXGIFactory1<IDXGIFactory1>();
+
+                for (uint adapterIndex = 0; factory.EnumAdapters1(adapterIndex, out IDXGIAdapter1 adapter).Success; adapterIndex++)
+                {
+                    using (adapter)
+                    {
+                        for (uint outputIndex = 0; adapter.EnumOutputs(outputIndex, out IDXGIOutput output).Success; outputIndex++)
+                        {
+                            using (output)
+                            {
+                                using IDXGIOutput6 output6 = output.QueryInterface<IDXGIOutput6>();
+
+                                if (IsHdrOutput(output6.Description1))
+                                {
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                DebugHelper.WriteException(e, "HDR detection failed.");
+            }
+
+            return false;
+        }
+
         public static bool ApplyColorCorrection(Bitmap destination, Rectangle captureRectangle)
         {
             using IDXGIFactory1 factory = Vortice.DXGI.DXGI.CreateDXGIFactory1<IDXGIFactory1>();

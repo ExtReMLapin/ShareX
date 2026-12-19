@@ -488,7 +488,14 @@ internal sealed class TaskSettingsPageBuilder
                 Check(Strings.TaskSettingsWindow_CaptureClientAreaForWindowCaptures, () => capture.CaptureClientArea, value => capture.CaptureClientArea = value),
                 Check(Strings.TaskSettingsWindow_HideTaskbarWhenItIntersectsACapturedWindow, () => capture.CaptureAutoHideTaskbar, value => capture.CaptureAutoHideTaskbar = value),
                 Check(Strings.TaskSettingsWindow_AutomaticallyHideDesktopIcons, () => capture.CaptureAutoHideDesktopIcons, value => capture.CaptureAutoHideDesktopIcons = value),
-                Check(Strings.TaskSettingsWindow_HDRScreenshotColorCorrector, () => capture.HDRScreenshotColorCorrection, value => capture.HDRScreenshotColorCorrection = value)),
+                Row(Strings.TaskSettingsWindow_HDRScreenshotColorCorrector, ObjectCombo(Enum.GetValues<HDRColorCorrectionMode>(),
+                    () => capture.HDRColorCorrection, value => capture.HDRColorCorrection = value,
+                    mode => mode switch
+                    {
+                        HDRColorCorrectionMode.On => Strings.ScreenRecorderBar_On,
+                        HDRColorCorrectionMode.Off => Strings.ScreenRecorderBar_Off,
+                        _ => Strings.TaskSettingsWindow_HDRColorCorrectionAutomatic
+                    }))),
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_PreconfiguredRegion, regionGrid, selectRegion),
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_PreconfiguredWindow,
                 Row(Strings.TaskSettingsWindow_WindowTitle, Text(() => capture.CaptureCustomWindow, value => capture.CaptureCustomWindow = value))));

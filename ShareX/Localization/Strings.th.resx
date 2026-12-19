@@ -2645,6 +2645,9 @@
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>ทั่วไป</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>อัตโนมัติ</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR ภาพหน้าจอ สี ตัวแก้ไข</value>
   </data>

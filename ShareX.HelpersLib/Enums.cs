@@ -36,6 +36,13 @@ namespace ShareX.HelpersLib
         URL
     }
 
+    public enum HDRColorCorrectionMode
+    {
+        Auto,
+        On,
+        Off
+    }
+
     public enum PNGBitDepth // Localized
     {
         Default,

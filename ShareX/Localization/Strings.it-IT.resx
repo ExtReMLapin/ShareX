@@ -2645,6 +2645,9 @@ Do you want to abort the active registrazione schermo?</value>
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>Generale</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>Automatico</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Correttore colore screenshot HDR</value>
   </data>

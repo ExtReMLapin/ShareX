@@ -2645,6 +2645,9 @@
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>一般</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>自動</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR スクリーンショット色補正</value>
   </data>

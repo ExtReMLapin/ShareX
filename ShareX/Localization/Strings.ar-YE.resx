@@ -2645,6 +2645,9 @@
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>عام</value>
   </data>
+  <data name="TaskSettingsWindow_HDRColorCorrectionAutomatic" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>مصحح ألوان لقطات شاشة HDR</value>
   </data>

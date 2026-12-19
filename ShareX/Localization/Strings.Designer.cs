@@ -3095,6 +3095,11 @@ namespace ShareX.Localization {
                 return ResourceManager.GetString("TaskSettingsWindow_AutomaticallyHideDesktopIcons", resourceCulture);
             }
         }
+        public static string TaskSettingsWindow_HDRColorCorrectionAutomatic {
+            get {
+                return ResourceManager.GetString("TaskSettingsWindow_HDRColorCorrectionAutomatic", resourceCulture);
+            }
+        }
         public static string TaskSettingsWindow_HDRScreenshotColorCorrector {
             get {
                 return ResourceManager.GetString("TaskSettingsWindow_HDRScreenshotColorCorrector", resourceCulture);

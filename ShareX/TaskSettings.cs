@@ -390,7 +390,9 @@ namespace ShareX
         public bool CaptureClientArea = false;
         public bool CaptureAutoHideTaskbar = false;
         public bool CaptureAutoHideDesktopIcons = false;
-        public bool HDRScreenshotColorCorrection = false;
+        // Auto = on when a display currently has HDR enabled in Windows. The legacy "HDRScreenshotColorCorrection" bool was
+        // written as false for everybody who never touched it, so it cannot tell "unset" from "off": it is deliberately ignored.
+        public HDRColorCorrectionMode HDRColorCorrection = HDRColorCorrectionMode.Auto;
         public Rectangle CaptureCustomRegion = new Rectangle(0, 0, 0, 0);
         public string CaptureCustomWindow = "";
 

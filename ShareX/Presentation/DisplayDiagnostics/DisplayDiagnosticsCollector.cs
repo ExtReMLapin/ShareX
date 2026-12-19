@@ -768,7 +768,7 @@ internal static class DisplayDiagnosticsCollector
         TaskSettingsCapture capture = taskSettings.CaptureSettings;
         Line(report, "Show cursor", YesNo(capture.ShowCursor));
         Line(report, "Capture transparent", YesNo(capture.CaptureTransparent));
-        Line(report, "HDR colour correction", YesNo(capture.HDRScreenshotColorCorrection));
+        Line(report, "HDR colour correction", capture.HDRColorCorrection.ToString());
         Line(report, "Restrict to active monitor", YesNo(capture.RegionCaptureOptions.ActiveMonitorMode));
         Line(report, "Detect windows", YesNo(capture.RegionCaptureOptions.DetectWindows));
         Line(report, "Detect controls", YesNo(capture.RegionCaptureOptions.DetectControls));

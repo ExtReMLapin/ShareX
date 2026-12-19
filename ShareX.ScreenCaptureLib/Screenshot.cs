@@ -38,7 +38,14 @@ namespace ShareX.ScreenCaptureLib
         public bool CaptureShadow { get; set; } = false;
         public int ShadowOffset { get; set; } = 20;
         public bool AutoHideTaskbar { get; set; } = false;
-        public bool HDRScreenshotColorCorrection { get; set; } = false;
+        public HDRColorCorrectionMode HDRColorCorrection { get; set; } = HDRColorCorrectionMode.Auto;
+
+        public bool UseHDRColorCorrection => HDRColorCorrection switch
+        {
+            HDRColorCorrectionMode.On => true,
+            HDRColorCorrectionMode.Off => false,
+            _ => HDRScreenCapture.IsHdrActive()
+        };
 
         public Bitmap CaptureRectangle(Rectangle rect)
         {
@@ -123,7 +130,7 @@ namespace ShareX.ScreenCaptureLib
                 return null;
             }
 
-            if (HDRScreenshotColorCorrection)
+            if (UseHDRColorCorrection)
             {
                 Bitmap bitmap = CaptureRectangleGDI(handle, rect, false);
 
