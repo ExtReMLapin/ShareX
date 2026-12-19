@@ -32,7 +32,6 @@ using Vortice.Direct3D;
 using Vortice.Direct3D11;
 using Vortice.DXGI;
 using Vortice.Mathematics;
-using Vortice.WIC;
 using Bitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX.ScreenCaptureLib
@@ -187,7 +186,7 @@ namespace ShareX.ScreenCaptureLib
 
                         try
                         {
-                            toneMappedBitmap = ConvertWithWindowsToneMapper(mapped, textureDescription);
+                            toneMappedBitmap = ConvertToSrgb(mapped, textureDescription, sdrWhiteScale, peakNits);
                             sdrReferenceBitmap = ConvertToSdrReference(mapped, textureDescription, sdrWhiteScale);
                         }
                         catch
@@ -260,53 +259,6 @@ namespace ShareX.ScreenCaptureLib
             }
 
             return false;
-        }
-
-        private static unsafe Bitmap ConvertWithWindowsToneMapper(MappedSubresource mapped,
-            Texture2DDescription description)
-        {
-            Guid sourcePixelFormat = description.Format switch
-            {
-                Format.R16G16B16A16_Float => Vortice.WIC.PixelFormat.Format64bppRGBAHalf,
-                Format.R10G10B10A2_UNorm => Vortice.WIC.PixelFormat.Format32bppR10G10B10A2HDR10,
-                _ => throw new NotSupportedException($"Unsupported HDR capture format: {description.Format}")
-            };
-
-            uint width = description.Width;
-            uint height = description.Height;
-            uint sourceBufferSize = checked(mapped.RowPitch * height);
-
-            using IWICImagingFactory factory = new IWICImagingFactory();
-            using IWICImagingFactory3 factory3 = factory.QueryInterface<IWICImagingFactory3>();
-            using IWICBitmap sourceBitmap = factory.CreateBitmapFromMemory(width, height, sourcePixelFormat,
-                mapped.RowPitch, sourceBufferSize, mapped.DataPointer.ToPointer());
-            using IWICBitmapToneMapper toneMapper = factory3.CreateBitmapToneMapper();
-
-            toneMapper.InitializeForSdrTarget(sourceBitmap, Vortice.WIC.PixelFormat.Format32bppBGRA,
-                BitmapToneMappingMode.ToneMappingMode_Default);
-
-            Bitmap bitmap = new(new SKImageInfo((int)width, (int)height, SKColorType.Bgra8888, SKAlphaType.Unpremul));
-            bool converted = false;
-
-            try
-            {
-                int destinationStride = Math.Abs(bitmap.RowBytes);
-                uint destinationBufferSize = checked((uint)(destinationStride * bitmap.Height));
-                toneMapper.CopyPixels(new RectI(0, 0, bitmap.Width, bitmap.Height),
-                    (uint)destinationStride, destinationBufferSize, bitmap.GetPixels());
-                converted = true;
-            }
-            finally
-            {
-                bitmap.NotifyPixelsChanged();
-
-                if (!converted)
-                {
-                    bitmap.Dispose();
-                }
-            }
-
-            return bitmap;
         }
 
         private static unsafe Bitmap ConvertToSdrReference(MappedSubresource mapped,
@@ -521,14 +473,30 @@ namespace ShareX.ScreenCaptureLib
             blue = -0.018151f * sourceRed - 0.100579f * sourceGreen + 1.118730f * sourceBlue;
         }
 
+        private const int SrgbTableSize = 16384;
+        private static readonly byte[] srgbTable = CreateSrgbTable();
+
+        private static byte[] CreateSrgbTable()
+        {
+            byte[] table = new byte[SrgbTableSize + 1];
+
+            for (int i = 0; i <= SrgbTableSize; i++)
+            {
+                float value = (float)i / SrgbTableSize;
+                float encoded = value <= 0.0031308f
+                    ? value * 12.92f
+                    : 1.055f * MathF.Pow(value, 1f / 2.4f) - 0.055f;
+
+                table[i] = (byte)Math.Clamp((int)MathF.Round(encoded * 255f), 0, 255);
+            }
+
+            return table;
+        }
+
         private static byte LinearToSrgbByte(float value)
         {
-            value = Math.Clamp(value, 0f, 1f);
-            float encoded = value <= 0.0031308f
-                ? value * 12.92f
-                : 1.055f * MathF.Pow(value, 1f / 2.4f) - 0.055f;
-
-            return (byte)Math.Clamp((int)MathF.Round(encoded * 255f), 0, 255);
+            // pow() per channel dominates the conversion time, so look the result up instead.
+            return srgbTable[Math.Clamp((int)(value * SrgbTableSize + 0.5f), 0, SrgbTableSize)];
         }
 
         private static void RotateOutput(Bitmap bitmap, ModeRotation rotation)
